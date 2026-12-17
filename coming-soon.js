@@ -55,7 +55,6 @@
     let notifyEnabled = false;
     let notifyRevision = 0;
     let notifyChecking = false;
-    let notifyAvailable = false;
     const notifyButton = document.getElementById("coming-notify");
     const notifyLabel = notifyButton.querySelector("span");
     notifyLabel.removeAttribute("data-mx-i18n");
@@ -72,7 +71,7 @@
     const translate = key => window.MunetiosExpressive?.t?.(key) || fallbackStrings[key] || key;
 
     function renderNotify() {
-        notifyButton.disabled = !requestIsReady() || notifyBusy || notifyChecking || Boolean(state.account && !notifyAvailable);
+        notifyButton.disabled = !requestIsReady() || notifyBusy || notifyChecking;
         const key = notifyBusy ? "supervidplayerSaving" : notifyEnabled && state.account ? "supervidplayerNotificationsOn" : "supervidplayerNotifyMe";
         notifyLabel.textContent = translate(key);
         notifyIcon.setAttribute("name", notifyEnabled && state.account ? "bell-ring" : "bell");
@@ -84,7 +83,6 @@
         const current = ++notifyRevision;
         notifyAccount = accountId;
         notifyEnabled = false;
-        notifyAvailable = false;
         notifyChecking = Boolean(accountId);
         notifyStatus.textContent = "";
         renderNotify();
@@ -93,7 +91,6 @@
             const data = await request("notify-status");
             if (current !== notifyRevision || String(state.account?.id) !== accountId) return;
             notifyEnabled = data.enabled === true;
-            notifyAvailable = true;
         } catch {
             if (current !== notifyRevision) return;
             notifyStatus.textContent = translate("supervidplayerSaveFailed");
