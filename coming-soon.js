@@ -32,7 +32,7 @@
         if (!request) return;
         clearTimeout(request.timer);
         requests.delete(id);
-        if (session) request.resolve(session);
+        if (session || event.data?.notification) request.resolve(session || event.data.notification);
         else request.reject(Object.assign(new Error("Munetios Accounts request failed"), { code: error }));
     });
 
@@ -48,7 +48,87 @@
         });
     }
 
+
     let loaded = false;
+    let notifyBusy = false;
+    let notifyAccount = null;
+    let notifyEnabled = false;
+    let notifyRevision = 0;
+    const notifyButton = document.getElementById("coming-notify");
+    const notifyLabel = notifyButton.querySelector("span");
+    const notifyStatus = document.getElementById("coming-notify-status");
+    const notifyIcon = notifyButton.querySelector("icon");
+    const fallbackStrings = {
+        supervidplayerNotifyMe: "Notify me",
+        supervidplayerNotificationsOn: "Notifications on",
+        supervidplayerSaving: "Saving…",
+        supervidplayerSaveFailed: "Couldn't save your notification. Try again.",
+        supervidplayerSaved: "You'll be notified when SuperVidPlayer launches."
+    };
+    const translate = key => window.MunetiosExpressive?.t?.(key) || fallbackStrings[key] || key;
+
+    function renderNotify() {
+        notifyButton.disabled = !state.ready || notifyBusy || !loaded;
+        const key = notifyBusy ? "supervidplayerSaving" : notifyEnabled && state.account ? "supervidplayerNotificationsOn" : "supervidplayerNotifyMe";
+        notifyLabel.textContent = translate(key);
+        notifyIcon.setAttribute("name", notifyEnabled && state.account ? "bell-ring" : "bell");
+        notifyButton.setAttribute("aria-pressed", String(Boolean(notifyEnabled && state.account)));
+    }
+
+    async function refreshNotify() {
+        const accountId = state.account?.id ? String(state.account.id) : null;
+        const current = ++notifyRevision;
+        notifyAccount = accountId;
+        notifyEnabled = false;
+        notifyStatus.textContent = "";
+        renderNotify();
+        if (!accountId || !loaded) return;
+        try {
+            const data = await request("notify-status");
+            if (current !== notifyRevision || String(state.account?.id) !== accountId) return;
+            notifyEnabled = data.enabled === true;
+        } catch {
+            if (current !== notifyRevision) return;
+            notifyStatus.textContent = translate("supervidplayerSaveFailed");
+        }
+        renderNotify();
+    }
+
+    notifyButton.addEventListener("click", async () => {
+        if (notifyBusy || !loaded) return;
+        if (!state.account) {
+            location.href = signInHref(false);
+            return;
+        }
+        if (notifyEnabled) {
+            notifyStatus.textContent = translate("supervidplayerSaved");
+            return;
+        }
+        const accountId = String(state.account.id);
+        const current = ++notifyRevision;
+        notifyBusy = true;
+        notifyStatus.textContent = "";
+        renderNotify();
+        try {
+            const data = await request("notify-enable");
+            if (current === notifyRevision && String(state.account?.id) === accountId) {
+                notifyEnabled = data.enabled === true;
+                notifyStatus.textContent = translate(notifyEnabled ? "supervidplayerSaved" : "supervidplayerSaveFailed");
+            }
+        } catch {
+            if (current === notifyRevision) notifyStatus.textContent = translate("supervidplayerSaveFailed");
+        } finally {
+            notifyBusy = false;
+            renderNotify();
+        }
+    });
+
+    listeners.add(() => {
+        const current = state.account?.id ? String(state.account.id) : null;
+        if (current !== notifyAccount) void refreshNotify();
+        else renderNotify();
+    });
+
     let refreshing = false;
     let mutating = false;
     let revision = 0;
@@ -99,6 +179,7 @@
 
     frame.addEventListener("load", () => {
         loaded = true;
+        renderNotify();
         void refresh();
     });
     document.body.append(frame);
