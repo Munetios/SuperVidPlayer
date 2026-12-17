@@ -68,7 +68,16 @@
         supervidplayerSaveFailed: "Couldn't save your notification. Try again.",
         supervidplayerSaved: "You'll be notified when SuperVidPlayer launches."
     };
-    const translate = key => window.MunetiosExpressive?.t?.(key) || fallbackStrings[key] || key;
+    let statusKey;
+    function translate(key) {
+        const text = window.MunetiosExpressive?.t?.(key);
+        return text && text !== key ? text : fallbackStrings[key];
+    }
+
+    function setNotifyStatus(key) {
+        statusKey = key;
+        notifyStatus.textContent = key ? translate(key) : "";
+    }
 
     function renderNotify() {
         notifyButton.disabled = !requestIsReady() || notifyBusy || notifyChecking;
@@ -84,7 +93,7 @@
         notifyAccount = accountId;
         notifyEnabled = false;
         notifyChecking = Boolean(accountId);
-        notifyStatus.textContent = "";
+        setNotifyStatus();
         renderNotify();
         if (!accountId || !loaded) { notifyChecking = false; renderNotify(); return; }
         try {
@@ -93,7 +102,7 @@
             notifyEnabled = data.enabled === true;
         } catch {
             if (current !== notifyRevision) return;
-            notifyStatus.textContent = translate("supervidplayerSaveFailed");
+            setNotifyStatus("supervidplayerSaveFailed");
         }
         if (current === notifyRevision) {
             notifyChecking = false;
@@ -108,19 +117,19 @@
             return;
         }
         if (notifyEnabled) {
-            notifyStatus.textContent = translate("supervidplayerSaved");
+            setNotifyStatus("supervidplayerSaved");
             return;
         }
         const accountId = String(state.account.id);
         const current = ++notifyRevision;
         notifyBusy = true;
-        notifyStatus.textContent = "";
+        setNotifyStatus();
         renderNotify();
         try {
             const data = await request("notify-enable");
             if (current === notifyRevision && String(state.account?.id) === accountId) {
                 notifyEnabled = data.enabled === true;
-                notifyStatus.textContent = translate(notifyEnabled ? "supervidplayerSaved" : "supervidplayerSaveFailed");
+                setNotifyStatus(notifyEnabled ? "supervidplayerSaved" : "supervidplayerSaveFailed");
             }
         } catch {
             if (current === notifyRevision) notifyStatus.textContent = translate("supervidplayerSaveFailed");
@@ -130,7 +139,10 @@
         }
     });
 
-    window.MunetiosExpressive?.onLocale?.(() => renderNotify());
+    window.MunetiosExpressive?.onLocale?.(() => {
+        renderNotify();
+        setNotifyStatus(statusKey);
+    });
     listeners.add(() => {
         const current = state.account?.id ? String(state.account.id) : null;
         if (current !== notifyAccount) void refreshNotify();
