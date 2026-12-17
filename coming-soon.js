@@ -95,8 +95,10 @@
             if (current !== notifyRevision) return;
             notifyStatus.textContent = translate("supervidplayerSaveFailed");
         }
-        notifyChecking = false;
-        renderNotify();
+        if (current === notifyRevision) {
+            notifyChecking = false;
+            renderNotify();
+        }
     }
 
     notifyButton.addEventListener("click", async () => {
