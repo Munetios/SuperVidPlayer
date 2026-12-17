@@ -56,6 +56,7 @@
     let notifyRevision = 0;
     const notifyButton = document.getElementById("coming-notify");
     const notifyLabel = notifyButton.querySelector("span");
+    notifyLabel.removeAttribute("data-mx-i18n");
     const notifyStatus = document.getElementById("coming-notify-status");
     const notifyIcon = notifyButton.querySelector("icon");
     const fallbackStrings = {
@@ -123,6 +124,7 @@
         }
     });
 
+    window.MunetiosExpressive?.onLocale?.(() => renderNotify());
     listeners.add(() => {
         const current = state.account?.id ? String(state.account.id) : null;
         if (current !== notifyAccount) void refreshNotify();
