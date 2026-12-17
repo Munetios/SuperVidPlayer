@@ -57,6 +57,7 @@
     const notifyButton = document.getElementById("coming-notify");
     const notifyLabel = notifyButton.querySelector("span");
     notifyLabel.removeAttribute("data-mx-i18n");
+    const requestIsReady = () => loaded && state.ready;
     const notifyStatus = document.getElementById("coming-notify-status");
     const notifyIcon = notifyButton.querySelector("icon");
     const fallbackStrings = {
@@ -69,7 +70,7 @@
     const translate = key => window.MunetiosExpressive?.t?.(key) || fallbackStrings[key] || key;
 
     function renderNotify() {
-        notifyButton.disabled = !state.ready || notifyBusy || !loaded;
+        notifyButton.disabled = !requestIsReady() || notifyBusy;
         const key = notifyBusy ? "supervidplayerSaving" : notifyEnabled && state.account ? "supervidplayerNotificationsOn" : "supervidplayerNotifyMe";
         notifyLabel.textContent = translate(key);
         notifyIcon.setAttribute("name", notifyEnabled && state.account ? "bell-ring" : "bell");
