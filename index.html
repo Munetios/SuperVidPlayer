@@ -14,8 +14,8 @@
     <meta name="robots" content="index, follow">
     <meta name="google-site-verification" content="eNlW8gDjbwlEBSfYIkyc8N60d64cbCYkYydrbDoeYi8">
     <link rel="canonical" href="https://video.munetios.com/">
-    <meta name="description" content="SuperVidPlayer is coming very soon.">
-    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.munetios.com; style-src 'self' 'unsafe-inline' https://api.munetios.com https://accounts.munetios.com; img-src 'self' data:; font-src https://api.munetios.com; connect-src 'none'; frame-src https://accounts.munetios.com; base-uri 'none'; form-action 'none'; object-src 'none'">
+    <meta name="description" content="SuperVidPlayer is coming very soon. A new video experience is on the way. Sign in with your Munetios account to request a launch notification.">
+    <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self' https://accounts.munetios.com; style-src 'self' 'unsafe-inline' https://api.munetios.com https://accounts.munetios.com; img-src 'self' data:; font-src https://api.munetios.com; connect-src 'self'; frame-src https://accounts.munetios.com; base-uri 'none'; form-action 'none'; object-src 'none'">
     <title>SuperVidPlayer</title>
     <link rel="icon" href="/image.png" type="image/png">
     <link rel="stylesheet" href="https://api.munetios.com/beautiful-css/beautiful.css">
@@ -28,7 +28,7 @@
     <script src="/expressive-ui/munetios-expressive-ui-v1.js" defer></script>
     <script src="https://accounts.munetios.com/account/account-i18n.js" defer></script>
     <script src="/coming-soon-i18n.js" defer></script>
-    <script src="/coming-soon.js?v=1" defer></script>
+    <script src="/coming-soon.js?v=2" defer></script>
     <script src="https://accounts.munetios.com/account/account-menu.js" defer></script>
 </head>
 <body class="coming-page">
@@ -49,6 +49,9 @@
             <section class="mx-card liquid-glass coming-hero" aria-labelledby="coming-title">
                 <div class="coming-copy">
                     <h1 id="coming-title" data-mx-i18n="supervidplayerComingSoon">Coming very soon</h1>
+                    <p class="coming-description" data-mx-i18n="supervidplayerDescription">A new video experience is on the way. SuperVidPlayer is preparing to welcome you. Sign in with your Munetios account to be notified when it launches.</p>
+                    <button type="button" class="mx-btn mx-btn-filled coming-notify" id="coming-notify" disabled aria-describedby="coming-notify-status"><icon name="bell" aria-hidden="true"></icon><span data-mx-i18n="supervidplayerNotifyMe">Notify me</span></button>
+                    <p class="coming-notify-status" id="coming-notify-status" role="status" aria-live="polite"></p>
                 </div>
                 <div class="coming-art" aria-hidden="true">
                     <div class="coming-frame coming-frame-back"></div>
