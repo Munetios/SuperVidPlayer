@@ -2358,7 +2358,7 @@ icon.mx-icon {
   outline: none;
   background: transparent;
   color: inherit;
-  font-size: 20px;
+  font-size: 18px;
   text-overflow: ellipsis;
 }
 .mx-search-topbar input::placeholder {
@@ -3245,7 +3245,7 @@ icon.mx-icon {
   background: transparent;
   color: inherit;
   font: inherit;
-  font-size: 20px;
+  font-size: 18px;
   resize: vertical;
 }
 .mx-field textarea {
@@ -3266,7 +3266,7 @@ icon.mx-icon {
   translate: 0 -50%;
   max-width: 100%;
   color: var(--mu-text-muted);
-  font-size: 20px;
+  font-size: 18px;
   pointer-events: none;
   white-space: nowrap;
   overflow: hidden;
@@ -3329,10 +3329,14 @@ icon.mx-icon {
   color: var(--mu-text-muted);
   font-size: 18px;
 }
+.mx-root .mu-select-label {
+  font-size: 18px;
+}
+
 .mx-root .mu-select-button {
   min-height: 60px;
   border-radius: 22px;
-  font-size: 20px;
+  font-size: 18px;
   transition: border-radius var(--mx-dur) var(--mx-spring);
 }
 .mx-root .mu-select-button[aria-expanded="true"] {
@@ -3637,7 +3641,7 @@ icon.mx-icon {
   background: none;
   color: var(--mu-text);
   font: inherit;
-  font-size: 24px;
+  font-size: 18px;
   text-align: center;
   -moz-appearance: textfield;
 }
