@@ -4878,3 +4878,36 @@ icon.mx-icon {
     animation: none !important;
   }
 }
+
+/* Expressive action buttons */
+:root, [data-mu-theme="dark"] {
+  --mx-btn-primary: #ffb1d2;
+  --mx-btn-on-primary: #470025;
+  --mx-btn-secondary: #58213d;
+  --mx-btn-on-secondary: #ffd9e8;
+}
+[data-mu-theme="light"] {
+  --mx-btn-primary: #9c1454;
+  --mx-btn-on-primary: #ffffff;
+  --mx-btn-secondary: #ffdaea;
+  --mx-btn-on-secondary: #70103e;
+}
+html body :is(.mx-btn-filled, .mx-btn-primary, .mx-btn-secondary, .mx-btn-tonal, :where(.mx-btn:not(.mx-btn-glass, .mx-btn-outline, .mx-btn-text, .mx-toggle, .mx-btn-group > *))) {
+  --mx-action-bg: var(--mx-btn-secondary);
+  --mx-action-fg: var(--mx-btn-on-secondary);
+  background: var(--mx-action-bg) !important;
+  color: var(--mx-action-fg) !important;
+  transition-property: border-radius, transform, box-shadow;
+}
+html body :is(.mx-btn.mx-btn-filled, .mx-btn.mx-btn-primary, .mx-btn-filled, .mx-btn-primary) {
+  --mx-action-bg: var(--mx-btn-primary);
+  --mx-action-fg: var(--mx-btn-on-primary);
+}
+html body :is(.mx-btn-filled, .mx-btn-primary, .mx-btn-secondary, .mx-btn-tonal, :where(.mx-btn:not(.mx-btn-glass, .mx-btn-outline, .mx-btn-text, .mx-toggle, .mx-btn-group > *))):enabled:hover,
+html body a.mx-btn:is(.mx-btn-filled, .mx-btn-primary, .mx-btn-secondary, .mx-btn-tonal):hover {
+  background: color-mix(in srgb, var(--mx-action-bg), var(--mx-action-fg) 8%) !important;
+  filter: none;
+}
+html body :is(.mx-btn-filled, .mx-btn-primary, .mx-btn-secondary, .mx-btn-tonal, :where(.mx-btn:not(.mx-btn-glass, .mx-btn-outline, .mx-btn-text, .mx-toggle, .mx-btn-group > *))) :is(icon, svg, span, i, .lucide) {
+  color: inherit !important;
+}
